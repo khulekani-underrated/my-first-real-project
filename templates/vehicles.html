@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | Workshop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>WORKSHOP</h2>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/vehicles" class="active">Vehicles</a>
+            <a href="/jobs">Job Cards</a>
+            <a href="/guarantees">Guarantees</a>
+            <a href="/logout" style="margin-top: 50px; color: #ef4444;">Logout ({{ session.username }})</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header><div><h1>Vehicles</h1><p>Manage customer vehicles.</p></div></header>
+        <section class="customer-form">
+            <h2>Register New Vehicle</h2>
+            {% if customers %}
+            <form action="/add-vehicle" method="POST">
+                <label>Vehicle Owner</label>
+                <select name="customer_id" required>
+                    <option value="">Select customer</option>
+                    {% for c in customers %}<option value="{{ c.id }}">{{ c.full_name }}</option>{% endfor %}
+                </select>
+                <label>Registration Number</label>
+                <input type="text" name="registration" placeholder="e.g. ABC123GP" required>
+                <label>Vehicle Make</label>
+                <input type="text" name="make" placeholder="e.g. Toyota" required>
+                <label>Vehicle Model</label>
+                <input type="text" name="model" placeholder="e.g. Hilux" required>
+                <label>Year</label>
+                <input type="number" name="year" placeholder="e.g. 2018" min="1900" max="2100">
+                <button type="submit">Save Vehicle</button>
+            </form>
+            {% else %}<p>You need to register a customer first.</p>{% endif %}
+        </section>
+        <section class="recent-jobs">
+            <h2>Registered Vehicles</h2>
+            <table>
+                <thead><tr><th>Reg</th><th>Vehicle</th><th>Year</th><th>Owner</th></tr></thead>
+                <tbody>
+                    {% for v in vehicles %}
+                    <tr><td><strong>{{ v.registration }}</strong></td><td>{{ v.make }} {{ v.model }}</td><td>{{ v.year or "-" }}</td><td>{{ v.full_name }}</td></tr>
+                    {% else %}<tr><td colspan="4">No vehicles registered yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

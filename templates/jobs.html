@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Cards | Workshop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>WORKSHOP</h2>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/jobs" class="active">Job Cards</a>
+            <a href="/guarantees">Guarantees</a>
+            <a href="/logout" style="margin-top: 50px; color: #ef4444;">Logout ({{ session.username }})</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header><div><h1>Job Cards</h1><p>Record repairs and calculate balances.</p></div></header>
+        <section class="customer-form">
+            <h2>New Job Card</h2>
+            {% if vehicles %}
+            <form action="/add-job" method="POST">
+                <label>Vehicle</label>
+                <select name="vehicle_id" required>
+                    <option value="">Select vehicle</option>
+                    {% for v in vehicles %}<option value="{{ v.id }}">{{ v.registration }} — {{ v.make }} {{ v.model }} ({{ v.full_name }})</option>{% endfor %}
+                </select>
+                <label>Problem Reported</label>
+                <input type="text" name="problem_reported" placeholder="e.g. Differential whining noise" required>
+                <label>Diagnosis</label>
+                <input type="text" name="diagnosis" placeholder="e.g. Worn pinion bearing">
+                <label>Work Performed</label>
+                <input type="text" name="work_performed" placeholder="e.g. Replaced pinion bearing">
+                <label>Labour Cost (R)</label>
+                <input type="number" step="0.01" name="labour_cost" placeholder="1500">
+                <label>Parts Cost (R)</label>
+                <input type="number" step="0.01" name="parts_cost" placeholder="2000">
+                <label>Status</label>
+                <select name="status">
+                    <option value="Received">Received</option>
+                    <option value="In progress">In progress</option>
+                    <option value="Awaiting parts">Awaiting parts</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <label>Date Completed</label>
+                <input type="date" name="date_completed">
+                <label>Guarantee (months)</label>
+                <input type="number" name="guarantee_months" value="6">
+                <button type="submit">Save Job Card</button>
+            </form>
+            {% else %}<p>You need to register a vehicle first.</p>{% endif %}
+        </section>
+        <section class="recent-jobs">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>All Job Cards</h2>
+                <form method="GET" action="/jobs" style="display: flex; gap: 10px;">
+                    <input type="text" name="search" placeholder="Search reg, name or job #..." value="{{ search_query }}" style="padding: 10px; border: 1px solid #dce1e8; border-radius: 6px;">
+                    <button type="submit" style="padding: 10px 15px;">Search</button>
+                </form>
+            </div>
+            <table>
+                <thead><tr><th>Job #</th><th>Vehicle</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td><strong>{{ job.job_number }}</strong><br><small>{{ job.registration }}</small></td>
+                        <td>{{ job.make }} {{ job.model }}<br><small>{{ job.full_name }}</small></td>
+                        <td>R{{ "%.2f"|format((job.labour_cost or 0) + (job.parts_cost or 0)) }}</td>
+                        <td style="color: green;">R{{ "%.2f"|format(job.total_paid) }}</td>
+                        <td style="color: {% if job.balance_due > 0 %}#dc2626{% else %}#16a34a{% endif %}; font-weight: bold;">R{{ "%.2f"|format(job.balance_due) }}</td>
+                        <td>{{ job.status }}</td>
+                        <td>
+                            {% if job.balance_due > 0 %}
+                            <form action="/add-payment" method="POST" style="display: flex; gap: 5px;">
+                                <input type="hidden" name="job_id" value="{{ job.id }}">
+                                <input type="number" step="0.01" name="amount" placeholder="Amount" required style="width: 80px; padding: 5px; border: 1px solid #ccc; border-radius: 4px;">
+                                <select name="payment_method" style="padding: 5px; border: 1px solid #ccc; border-radius: 4px;"><option value="Cash">Cash</option><option value="EFT">EFT</option></select>
+                                <button type="submit" style="padding: 5px 10px; font-size: 12px;">Pay</button>
+                            </form>
+                            {% else %}<span style="color: green; font-weight: bold;">Paid ✓</span>{% endif %}
+                            <a href="/job/{{ job.id }}" style="display: block; margin-top: 10px; font-size: 12px; color: #2563eb; text-decoration: none; font-weight: bold;">View Receipt / QR</a>
+                        </td>
+                    </tr>
+                    {% else %}<tr><td colspan="7">No job cards found.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

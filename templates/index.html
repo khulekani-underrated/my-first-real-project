@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Workshop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>WORKSHOP</h2>
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/jobs">Job Cards</a>
+            <a href="/guarantees">Guarantees</a>
+            <a href="/logout" style="margin-top: 50px; color: #ef4444;">Logout ({{ session.username }})</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header>
+            <div><h1>Dashboard</h1><p>Business overview</p></div>
+            <a href="/jobs"><button>+ New Job</button></a>
+        </header>
+        <section class="dashboard">
+            <div class="card"><p>Total Customers</p><h2>{{ total_customers }}</h2></div>
+            <div class="card"><p>Active Jobs</p><h2>{{ active_jobs }}</h2></div>
+            <div class="card"><p>Outstanding Payments</p><h2>R{{ "%.2f"|format(outstanding_payments) }}</h2></div>
+            <div class="card"><p>Active Guarantees</p><h2>{{ active_guarantees }}</h2></div>
+        </section>
+        <section class="recent-jobs">
+            <h2>Recent Jobs</h2>
+            <table>
+                <thead><tr><th>Job #</th><th>Vehicle</th><th>Customer</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for job in recent_jobs %}
+                    <tr><td><strong>{{ job.job_number }}</strong></td><td>{{ job.registration }}</td><td>{{ job.full_name }}</td><td>{{ job.status }}</td></tr>
+                    {% else %}<tr><td colspan="4">No jobs yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

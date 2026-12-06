@@ -1,0 +1,27 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #202938; }
+.sidebar { position: fixed; width: 230px; height: 100vh; background: #172033; padding: 30px 20px; color: white; }
+.sidebar h2 { margin-bottom: 40px; letter-spacing: 2px; font-size: 20px; }
+.sidebar nav a { display: block; color: #b9c3d2; text-decoration: none; padding: 14px; margin-bottom: 8px; border-radius: 6px; transition: 0.2s; }
+.sidebar nav a:hover, .sidebar nav a.active { background: #2b3b55; color: white; }
+.main-content { margin-left: 230px; padding: 35px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; }
+header p { color: #778196; margin-top: 8px; }
+button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+button:hover { background: #1d4ed8; }
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.card p { color: #778196; font-size: 14px; }
+.card h2 { margin-top: 15px; font-size: 28px; }
+.customer-form { background: white; padding: 25px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.customer-form h2 { margin-bottom: 20px; font-size: 20px; }
+.customer-form form { display: flex; flex-direction: column; gap: 12px; max-width: 500px; }
+.customer-form label { font-weight: bold; font-size: 14px; margin-top: 5px; }
+.customer-form input, .customer-form select { padding: 12px; border: 1px solid #dce1e8; border-radius: 6px; font-size: 15px; width: 100%; }
+.customer-form button { margin-top: 15px; align-self: flex-start; }
+.recent-jobs { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px;}
+.recent-jobs h2 { margin-bottom: 20px; font-size: 20px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 15px; border-bottom: 1px solid #edf0f4; }
+th { color: #778196; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+td small { color: #778196; }

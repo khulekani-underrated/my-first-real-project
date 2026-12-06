@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | Workshop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>WORKSHOP</h2>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers" class="active">Customers</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/jobs">Job Cards</a>
+            <a href="/guarantees">Guarantees</a>
+            <a href="/logout" style="margin-top: 50px; color: #ef4444;">Logout ({{ session.username }})</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header><div><h1>Customers</h1><p>Manage your workshop customers.</p></div></header>
+        <section class="customer-form">
+            <h2>Register New Customer</h2>
+            <form action="/add-customer" method="POST">
+                <label>Customer Name</label>
+                <input type="text" name="full_name" placeholder="Enter full name" required>
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="e.g. 0712345678" required>
+                <button type="submit">Save Customer</button>
+            </form>
+        </section>
+        <section class="recent-jobs">
+            <h2>Registered Customers</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Full Name</th><th>Phone Number</th></tr></thead>
+                <tbody>
+                    {% for customer in customers %}
+                    <tr><td>{{ customer.id }}</td><td>{{ customer.full_name }}</td><td>{{ customer.phone }}</td></tr>
+                    {% else %}<tr><td colspan="3">No customers registered yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

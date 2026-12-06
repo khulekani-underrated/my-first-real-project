@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guarantees | Workshop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>WORKSHOP</h2>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/jobs">Job Cards</a>
+            <a href="/guarantees" class="active">Guarantees</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header><div><h1>Guarantees</h1><p>Track active and expired guarantees.</p></div></header>
+        <section class="recent-jobs">
+            <table>
+                <thead><tr><th>Job #</th><th>Vehicle</th><th>Customer</th><th>Date Completed</th><th>Expiry Date</th></tr></thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td><strong>{{ job.job_number }}</strong></td>
+                        <td>{{ job.registration }}</td>
+                        <td>{{ job.full_name }}</td>
+                        <td>{{ job.date_completed or "N/A" }}</td>
+                        <td style="color: #dc2626; font-weight: bold;">{{ job.guarantee_expiry }}</td>
+                    </tr>
+                    {% else %}<tr><td colspan="5">No guarantees recorded yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
